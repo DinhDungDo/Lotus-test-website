@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lotus Kế Toán Thuế | Dịch vụ kế toán & thuế trọn gói cho doanh nghiệp</title>
+  <meta name="description" content="Lotus Accounting Service – dịch vụ kế toán trọn gói, kê khai và quyết toán thuế, báo cáo tài chính, thành lập doanh nghiệp và tư vấn FDI. Đúng luật, đúng hạn." />
+  <link rel="icon" href="brand_assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            green: { 900: '#0B3B24', 800: '#0F4A2E', 600: '#2D7F53' },
+            gold: { 500: '#D4AF37', 600: '#BF9A2A', 100: '#F7EFD3' },
+            leaf: { 400: '#85BC70' },
+            bud: { 300: '#DFBC81' },
+            mint: { 100: '#DDEBE1', 50: '#F4F9F6' },
+            ink: '#1C2B24',
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          borderRadius: { btn: '12px' },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+      --shadow-1: 0 1px 2px rgba(11,59,36,.06), 0 2px 6px rgba(11,59,36,.05);
+      --shadow-2: 0 2px 4px rgba(11,59,36,.05), 0 8px 20px rgba(11,59,36,.08), 0 20px 40px -12px rgba(11,59,36,.12);
+      --shadow-3: 0 4px 8px rgba(11,59,36,.08), 0 24px 48px -8px rgba(11,59,36,.22), 0 48px 80px -24px rgba(11,59,36,.25);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: Inter, system-ui, sans-serif; color: #1C2B24; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, .tight { letter-spacing: -0.03em; }
+    .shadow-1 { box-shadow: var(--shadow-1); }
+    .shadow-2 { box-shadow: var(--shadow-2); }
+    .shadow-3 { box-shadow: var(--shadow-3); }
+
+    /* Icons: 24px grid, 1.75 stroke, one leaf-400 patch */
+    .ico { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; --ip: #85BC70; }
+    .ico-dark { color: #fff; --ip: #D4AF37; }
+
+    /* Buttons — 12px radius, heights 56 / 48 / 40 */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 12px; font-weight: 700; line-height: 1;
+           transition: transform .35s var(--ease-spring), opacity .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #D4AF37; outline-offset: 3px; }
+    .btn-lg { height: 56px; padding: 0 1.5rem; font-size: 1rem; }
+    .btn-md { height: 48px; padding: 0 1.25rem; font-size: .9375rem; }
+    .btn-sm { height: 40px; padding: 0 1rem; font-size: .875rem; }
+    .btn-gold { background: #D4AF37; color: #0B3B24; box-shadow: 0 1px 2px rgba(120,90,10,.2), 0 8px 24px -6px rgba(212,175,55,.55); }
+    .btn-gold:hover { background: #DDBB4A; }
+    .btn-green { background: #2D7F53; color: #fff; box-shadow: 0 8px 20px -8px rgba(45,127,83,.6); }
+    .btn-green:hover { background: #276F48; }
+    .btn-outline { border: 2px solid #2D7F53; color: #2D7F53; background: #fff; }
+    .btn-outline:hover { background: #F4F9F6; }
+    .btn-ghost-dark { border: 1.5px solid rgba(255,255,255,.55); color: #fff; background: rgba(255,255,255,.04); }
+    .btn-ghost-dark:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+    .btn-dark { background: #0B3B24; color: #fff; }
+    .btn-dark:hover { background: #134D31; }
+    .btn-zalo { background: #0068FF; color: #fff; }
+    .btn-zalo:hover { background: #0A5BE0; }
+
+    .nav-link { position: relative; font-weight: 500; color: #1C2B24; transition: color .2s ease; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #2D7F53; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
+    .nav-link:hover { color: #2D7F53; }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    .card { transition: transform .45s var(--ease-spring), box-shadow .3s ease; }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-3); }
+
+    /* Hero texture: layered radials + grain */
+    .hero-bg {
+      background:
+        radial-gradient(60% 70% at 85% 10%, rgba(45,127,83,.55) 0%, rgba(45,127,83,0) 60%),
+        radial-gradient(40% 50% at 10% 90%, rgba(133,188,112,.18) 0%, rgba(133,188,112,0) 70%),
+        radial-gradient(30% 35% at 70% 85%, rgba(212,175,55,.14) 0%, rgba(212,175,55,0) 70%),
+        #0B3B24;
+    }
+    .grain::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .btn, .card { transition: none; } }
+
+    details summary::-webkit-details-marker { display: none; }
+    details summary .chev { transition: transform .35s var(--ease-spring); }
+    details[open] summary .chev { transform: rotate(45deg); }
+
+    .field { width: 100%; height: 48px; border-radius: 12px; border: 1.5px solid #DDEBE1; background: #fff; padding: 0 1rem; font-size: .9375rem; color: #1C2B24; transition: border-color .2s ease; }
+    .field:hover { border-color: #85BC70; }
+    .field:focus { border-color: #2D7F53; outline: none; }
+    textarea.field { height: auto; padding: .75rem 1rem; }
+
+    #mobileMenu { transition: opacity .25s ease, transform .35s var(--ease-out); }
+    #mobileMenu[data-open="false"] { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- ICON SPRITE -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-ledger" viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18" rx="1" fill="var(--ip)" stroke="none"/><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12.5 8h3.5M12.5 12h3.5"/></symbol>
+      <symbol id="i-taxdoc" viewBox="0 0 24 24"><path d="M14 3v5h5" fill="var(--ip)" stroke="none"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9.5 17l5-6"/><circle cx="10" cy="12" r=".9"/><circle cx="14" cy="16" r=".9"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 24 24"><rect x="8" y="5.5" width="8" height="4" rx=".5" fill="var(--ip)" stroke="none"/><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><rect x="14" y="7" width="3.5" height="10" rx=".5" fill="var(--ip)" stroke="none"/><path d="M4 4v16h16"/><rect x="8" y="11" width="3.5" height="6" rx=".5"/><rect x="14" y="7" width="3.5" height="10" rx=".5"/></symbol>
+      <symbol id="i-refund" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="3" fill="var(--ip)" stroke="none"/><path d="M4 12.5A8 8 0 1 0 6.3 6.8"/><path d="M4 4v4h4"/><circle cx="12" cy="12.5" r="3"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><rect x="13" y="10" width="6" height="11" fill="var(--ip)" stroke="none"/><path d="M5 21V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v16M13 10h4a2 2 0 0 1 2 2v9M3 21h18M8 7h2M8 11h2M8 15h2M16 14v.01M16 17v.01"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a14 14 0 0 1 0 18A14 14 0 0 1 12 3z" fill="var(--ip)" stroke="none"/><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M10 11h9a2 2 0 0 1 2 2v5l-2.5-2H10z" fill="var(--ip)" stroke="none"/><path d="M14 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6l3-2h3"/><path d="M10 13a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v7l-3-2.5h-6a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="var(--ip)" opacity=".0"/><rect x="9" y="7" width="6" height="3" fill="var(--ip)" stroke="none"/><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 10.5h6M9 14h4"/></symbol>
+      <symbol id="i-sign" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4L9 19H5v-4z" fill="var(--ip)" stroke="none"/><path d="M14.5 5.5l2-2a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2l-2 2M14.5 5.5l4 4L9 19H5v-4zM13 21h8"/></symbol>
+      <symbol id="i-shield-user" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.5" fill="var(--ip)" stroke="none"/><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17a5 5 0 0 1 8 0"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10z" fill="var(--ip)" stroke="none"/><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-audit" viewBox="0 0 24 24"><circle cx="15" cy="15" r="3" fill="var(--ip)" stroke="none"/><path d="M11 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v2"/><path d="M13 3v5h5"/><circle cx="15" cy="15" r="3"/><path d="M17.2 17.2L20 20"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="13" y="13" width="4" height="4" rx=".5" fill="var(--ip)" stroke="none"/><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><rect x="13" y="13" width="4" height="4" rx=".5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3" fill="var(--ip)" stroke="none"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H6a2 2 0 0 1-2-2z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6" fill="none"/><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header id="top" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-mint-100">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 h-[76px] flex items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Lotus Kế Toán Thuế – về đầu trang">
+        <img src="brand_assets/logo.jpg" alt="" class="h-12 w-12 object-contain" />
+        <span class="leading-none">
+          <span class="block text-[22px] font-extrabold tracking-tight text-green-900">LOTUS</span>
+          <span class="block mt-1 text-[10.5px] font-semibold tracking-[0.28em] text-green-600">KẾ TOÁN THUẾ</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[15px]" aria-label="Điều hướng chính">
+        <a class="nav-link" href="#dich-vu">Dịch vụ</a>
+        <a class="nav-link" href="#vi-sao">Vì sao chọn Lotus</a>
+        <a class="nav-link" href="#quy-trinh">Quy trình</a>
+        <a class="nav-link" href="#bang-phi">Bảng phí</a>
+        <a class="nav-link" href="#hoi-dap">Hỏi đáp</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:0964865812" class="btn btn-dark btn-sm hidden sm:inline-flex" aria-label="Gọi hotline 0964 865 812">
+          <svg class="ico !w-[18px] !h-[18px]"><use href="#i-phone"/></svg>0964 865 812
+        </a>
+        <button id="menuBtn" class="lg:hidden btn btn-sm border border-mint-100 text-green-900 hover:bg-mint-50" aria-expanded="false" aria-controls="mobileMenu" aria-label="Mở menu">
+          <svg class="ico !w-5 !h-5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" data-open="false" class="lg:hidden absolute inset-x-0 top-full bg-white border-b border-mint-100 shadow-2">
+      <nav class="px-5 py-4 flex flex-col gap-1 text-[16px] font-medium" aria-label="Điều hướng di động">
+        <a class="py-3 px-2 rounded-btn hover:bg-mint-50" href="#dich-vu">Dịch vụ</a>
+        <a class="py-3 px-2 rounded-btn hover:bg-mint-50" href="#vi-sao">Vì sao chọn Lotus</a>
+        <a class="py-3 px-2 rounded-btn hover:bg-mint-50" href="#quy-trinh">Quy trình</a>
+        <a class="py-3 px-2 rounded-btn hover:bg-mint-50" href="#bang-phi">Bảng phí</a>
+        <a class="py-3 px-2 rounded-btn hover:bg-mint-50" href="#hoi-dap">Hỏi đáp</a>
+        <a href="tel:0964865812" class="btn btn-dark btn-md mt-2"><svg class="ico !w-[18px] !h-[18px]"><use href="#i-phone"/></svg>0964 865 812</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero-bg grain relative overflow-hidden text-white">
+      <!-- decorative lotus petals -->
+      <svg class="absolute -right-24 -bottom-24 w-[560px] opacity-[.07] pointer-events-none" viewBox="0 0 200 140" aria-hidden="true">
+        <path d="M100 10c22 22 30 52 0 120-30-68-22-98 0-120z" fill="#85BC70"/>
+        <path d="M100 130C70 110 40 80 38 40c30 8 52 40 62 90z" fill="#85BC70"/>
+        <path d="M100 130c30-20 60-50 62-90-30 8-52 40-62 90z" fill="#85BC70"/>
+        <path d="M100 130C60 125 20 105 4 74c34-6 70 16 96 56z" fill="#85BC70"/>
+        <path d="M100 130c40-5 80-25 96-56-34-6-70 16-96 56z" fill="#85BC70"/>
+      </svg>
+
+      <div class="relative mx-auto max-w-7xl px-5 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-12 gap-14 items-center">
+        <div class="lg:col-span-7 reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-mint-100">
+            <span class="h-1.5 w-1.5 rounded-full bg-leaf-400"></span>Dịch vụ kế toán &amp; thuế cho doanh nghiệp
+          </span>
+          <h1 class="mt-6 text-[40px] leading-[48px] sm:text-[56px] sm:leading-[64px] lg:text-[64px] lg:leading-[72px] font-extrabold">
+            Đúng luật, đúng hạn.<br /><span class="text-leaf-400">Sổ sách gọn,</span> chủ doanh nghiệp an tâm.
+          </h1>
+          <p class="mt-6 max-w-xl text-[17px] sm:text-lg text-white/80">
+            Lotus nhận trọn phần kế toán, kê khai và quyết toán thuế để bạn tập trung bán hàng. Tờ khai, báo cáo: <strong class="text-white font-semibold">Lotus nhắc hạn và làm thay.</strong>
+          </p>
+          <div class="mt-9 flex flex-col sm:flex-row gap-3">
+            <a href="#lien-he" class="btn btn-gold btn-lg">
+              <svg class="ico !w-5 !h-5" style="--ip:transparent"><use href="#i-calendar"/></svg>Đặt lịch tư vấn miễn phí
+            </a>
+            <a href="#bang-phi" class="btn btn-ghost-dark btn-lg">Ước tính phí dịch vụ</a>
+          </div>
+          <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-white/75">
+            <li class="flex items-center gap-2"><svg class="ico !w-[18px] !h-[18px] text-leaf-400"><use href="#i-check"/></svg>Tư vấn miễn phí lần đầu</li>
+            <li class="flex items-center gap-2"><svg class="ico !w-[18px] !h-[18px] text-leaf-400"><use href="#i-check"/></svg>Hợp đồng rõ ràng, phí cố định</li>
+            <li class="flex items-center gap-2"><svg class="ico !w-[18px] !h-[18px] text-leaf-400"><use href="#i-check"/></svg>Hỗ trợ tiếng Việt · Anh · Trung</li>
+          </ul>
+        </div>
+
+        <!-- Deadline card (floating layer) -->
+        <div class="lg:col-span-5 relative reveal" style="transition-delay:.12s">
+          <div class="relative rounded-[20px] bg-white text-ink p-6 sm:p-7 shadow-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-green-600">Lịch nộp thuế</p>
+                <p class="tight text-xl font-bold text-green-900 mt-1">Quý I / 2027</p>
+              </div>
+              <span class="grid place-items-center h-12 w-12 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-calendar"/></svg></span>
+            </div>
+            <ul class="mt-6 space-y-3">
+              <li class="flex items-center gap-4 rounded-btn bg-mint-50 p-4">
+                <span class="grid place-items-center h-10 w-10 shrink-0 rounded-full bg-green-600 text-white"><svg class="ico !w-5 !h-5"><use href="#i-check"/></svg></span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-semibold text-[15px] leading-snug">Tờ khai GTGT tháng 12/2026</p>
+                  <p class="text-[13px] text-ink/60">Hạn 20/01/2027</p>
+                </div>
+                <span class="text-[12px] font-semibold text-green-600 whitespace-nowrap">Đã nộp</span>
+              </li>
+              <li class="flex items-center gap-4 rounded-btn bg-mint-50 p-4">
+                <span class="grid place-items-center h-10 w-10 shrink-0 rounded-full bg-gold-100 text-green-900"><svg class="ico !w-5 !h-5" style="--ip:#D4AF37"><use href="#i-taxdoc"/></svg></span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-semibold text-[15px] leading-snug">Tờ khai GTGT quý IV/2026</p>
+                  <p class="text-[13px] text-ink/60">Hạn 31/01/2027</p>
+                </div>
+                <span class="text-[12px] font-semibold text-gold-600 whitespace-nowrap">Đang soạn</span>
+              </li>
+              <li class="flex items-center gap-4 rounded-btn border border-mint-100 p-4">
+                <span class="grid place-items-center h-10 w-10 shrink-0 rounded-full bg-mint-100 text-green-900"><svg class="ico !w-5 !h-5"><use href="#i-calc"/></svg></span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-semibold text-[15px] leading-snug">Quyết toán thuế TNDN 2026</p>
+                  <p class="text-[13px] text-ink/60">Hạn 31/03/2027</p>
+                </div>
+                <span class="text-[12px] font-semibold text-ink/50 whitespace-nowrap">Đã lên lịch</span>
+              </li>
+            </ul>
+          </div>
+          <div class="absolute -left-3 sm:-left-8 -bottom-9 flex items-center gap-3 rounded-btn bg-green-900 text-white px-4 py-3 shadow-3 border border-white/10">
+            <svg class="ico ico-dark !w-6 !h-6"><use href="#i-message"/></svg>
+            <span class="text-[13px] leading-tight"><strong class="block font-semibold">Nhắc hạn tự động</strong><span class="text-white/70">qua Zalo &amp; email</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats strip -->
+      <!-- LƯU Ý: thay các con số dưới đây bằng số liệu thật của Lotus -->
+      <div class="relative border-t border-white/10">
+        <dl class="mx-auto max-w-7xl px-5 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="flex flex-col-reverse"><dt class="text-[14px] text-white/65 mt-1">Năm kinh nghiệm</dt><dd class="tight text-[40px] leading-[48px] font-extrabold text-gold-500">10+</dd></div>
+          <div class="flex flex-col-reverse"><dt class="text-[14px] text-white/65 mt-1">Doanh nghiệp đồng hành</dt><dd class="tight text-[40px] leading-[48px] font-extrabold text-gold-500">500+</dd></div>
+          <div class="flex flex-col-reverse"><dt class="text-[14px] text-white/65 mt-1">Tờ khai nộp đúng hạn</dt><dd class="tight text-[40px] leading-[48px] font-extrabold text-gold-500">100%</dd></div>
+          <div class="flex flex-col-reverse"><dt class="text-[14px] text-white/65 mt-1">Ngôn ngữ hỗ trợ</dt><dd class="tight text-[40px] leading-[48px] font-extrabold text-gold-500">3</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="dich-vu" class="py-20 lg:py-28 bg-white">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="max-w-2xl reveal">
+          <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-green-600">Dịch vụ</p>
+          <h2 class="mt-3 text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] font-extrabold text-green-900">Một đầu mối cho mọi việc kế toán và thuế</h2>
+          <p class="mt-4 text-[17px] text-ink/70">Từ ngày thành lập đến kỳ quyết toán cuối năm, Lotus lo phần giấy tờ để doanh nghiệp vận hành đúng luật.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-ledger"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Kế toán trọn gói</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Ghi sổ, hạch toán, lập chứng từ và giữ sổ sách đúng chuẩn mực hằng tháng.</p>
+          </article>
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1" style="transition-delay:.05s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-taxdoc"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Kê khai thuế</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Tờ khai GTGT, TNCN, TNDN theo tháng hoặc quý, nộp đúng hạn qua cổng thuế điện tử.</p>
+          </article>
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1" style="transition-delay:.1s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-calc"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Quyết toán thuế</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Quyết toán thuế TNDN, TNCN cuối năm; rà soát chi phí hợp lệ trước khi nộp.</p>
+          </article>
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1" style="transition-delay:.15s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-chart"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Báo cáo tài chính</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Lập báo cáo tài chính năm và báo cáo quản trị giúp bạn đọc nhanh sức khỏe doanh nghiệp.</p>
+          </article>
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-refund"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Hoàn thuế GTGT</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Chuẩn bị hồ sơ hoàn thuế đầy đủ, làm việc với cơ quan thuế đến khi nhận tiền.</p>
+          </article>
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1" style="transition-delay:.05s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-building"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Thành lập doanh nghiệp</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Đăng ký kinh doanh, con dấu, tài khoản ngân hàng, chữ ký số và hóa đơn điện tử.</p>
+          </article>
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1" style="transition-delay:.1s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-globe"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Tư vấn FDI</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Giấy chứng nhận đầu tư, giấy phép lao động, visa và báo cáo cho doanh nghiệp vốn nước ngoài.</p>
+          </article>
+          <article class="card reveal rounded-[16px] border border-mint-100 bg-white p-7 shadow-1" style="transition-delay:.15s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-shield-user"/></svg></span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Bảo hiểm xã hội</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Đăng ký, báo tăng giảm lao động và quyết toán BHXH, BHYT, BHTN cho nhân sự.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY LOTUS ============ -->
+    <section id="vi-sao" class="py-20 lg:py-28 bg-mint-50 relative overflow-hidden">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-12 gap-14 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+          <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-green-600">Vì sao chọn Lotus</p>
+          <h2 class="mt-3 text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] font-extrabold text-green-900">Như có một phòng kế toán riêng, với chi phí nhỏ hơn nhiều</h2>
+          <p class="mt-4 text-[17px] text-ink/70">Bạn không cần tuyển, đào tạo hay lo nhân sự nghỉ việc giữa kỳ quyết toán. Đội ngũ Lotus làm việc theo quy trình, có người chịu trách nhiệm cho từng hồ sơ.</p>
+          <div class="mt-8 rounded-[16px] bg-gold-100 p-6 border border-gold-500/25">
+            <p class="text-[15px] text-ink"><strong class="text-green-900">Cam kết của Lotus:</strong> nếu doanh nghiệp bị phạt do lỗi chậm nộp hoặc sai sót từ phía Lotus, chúng tôi chịu toàn bộ tiền phạt.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="card reveal rounded-[16px] bg-white p-7 shadow-2">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-shield-check"/></svg></span>
+            <h3 class="mt-5 text-[20px] leading-7 font-bold text-green-900">Đúng luật, đúng hạn</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Cập nhật liên tục thay đổi của luật thuế, nhắc hạn trước mỗi kỳ nộp để không lỡ ngày nào.</p>
+          </div>
+          <div class="card reveal rounded-[16px] bg-white p-7 shadow-2 sm:mt-10" style="transition-delay:.05s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-audit"/></svg></span>
+            <h3 class="mt-5 text-[20px] leading-7 font-bold text-green-900">Đồng hành khi thanh tra</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Chuẩn bị hồ sơ, giải trình và làm việc trực tiếp với cơ quan thuế khi có kiểm tra, thanh tra.</p>
+          </div>
+          <div class="card reveal rounded-[16px] bg-white p-7 shadow-2" style="transition-delay:.1s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-chat"/></svg></span>
+            <h3 class="mt-5 text-[20px] leading-7 font-bold text-green-900">Đa ngôn ngữ</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Báo cáo và tư vấn bằng tiếng Việt, tiếng Anh, tiếng Trung, phù hợp doanh nghiệp FDI.</p>
+          </div>
+          <div class="card reveal rounded-[16px] bg-white p-7 shadow-2 sm:mt-10" style="transition-delay:.15s">
+            <span class="grid place-items-center h-14 w-14 rounded-btn bg-mint-100 text-green-900"><svg class="ico"><use href="#i-invoice"/></svg></span>
+            <h3 class="mt-5 text-[20px] leading-7 font-bold text-green-900">Số hóa toàn bộ</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Hóa đơn điện tử, chữ ký số và chứng từ lưu trữ trực tuyến; xem báo cáo mọi lúc.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section id="quy-trinh" class="py-20 lg:py-28 bg-white">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center reveal">
+          <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-green-600">Quy trình</p>
+          <h2 class="mt-3 text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] font-extrabold text-green-900">Bắt đầu trong 4 bước</h2>
+          <p class="mt-4 text-[17px] text-ink/70">Rõ ràng từ buổi tư vấn đầu tiên đến báo cáo định kỳ hằng tháng.</p>
+        </div>
+        <ol class="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+          <div class="hidden lg:block absolute top-7 left-[12%] right-[12%] h-px bg-mint-100" aria-hidden="true"></div>
+          <li class="relative reveal text-center px-2">
+            <span class="relative mx-auto grid place-items-center h-14 w-14 rounded-full bg-green-900 text-gold-500 text-lg font-extrabold shadow-2">01</span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Tư vấn miễn phí</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Lắng nghe mô hình kinh doanh, rà soát tình trạng sổ sách hiện tại.</p>
+          </li>
+          <li class="relative reveal text-center px-2" style="transition-delay:.08s">
+            <span class="relative mx-auto grid place-items-center h-14 w-14 rounded-full bg-green-900 text-gold-500 text-lg font-extrabold shadow-2">02</span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Báo giá &amp; hợp đồng</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Phí cố định theo tháng, phạm vi công việc ghi rõ trong hợp đồng.</p>
+          </li>
+          <li class="relative reveal text-center px-2" style="transition-delay:.16s">
+            <span class="relative mx-auto grid place-items-center h-14 w-14 rounded-full bg-green-900 text-gold-500 text-lg font-extrabold shadow-2">03</span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Bàn giao chứng từ</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Gửi hóa đơn, chứng từ qua Zalo, email hoặc Lotus đến nhận tận nơi.</p>
+          </li>
+          <li class="relative reveal text-center px-2" style="transition-delay:.24s">
+            <span class="relative mx-auto grid place-items-center h-14 w-14 rounded-full bg-green-900 text-gold-500 text-lg font-extrabold shadow-2">04</span>
+            <h3 class="mt-6 text-[20px] leading-7 font-bold text-green-900">Báo cáo định kỳ</h3>
+            <p class="mt-2 text-[15px] text-ink/70">Nhận báo cáo thuế, lãi lỗ hằng tháng và lịch nhắc hạn cho kỳ tới.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <!-- LƯU Ý: giá dưới đây là mức tham khảo, cần thay bằng bảng phí thật -->
+    <section id="bang-phi" class="py-20 lg:py-28 bg-mint-50">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center reveal">
+          <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-green-600">Bảng phí</p>
+          <h2 class="mt-3 text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] font-extrabold text-green-900">Phí minh bạch, cố định theo tháng</h2>
+          <p class="mt-4 text-[17px] text-ink/70">Mức phí phụ thuộc số lượng hóa đơn và ngành nghề. Không phát sinh chi phí ngoài hợp đồng.</p>
+        </div>
+
+        <div class="mt-14 grid lg:grid-cols-3 gap-6 items-stretch">
+          <div class="card reveal rounded-[20px] bg-white p-8 shadow-1 border border-mint-100 flex flex-col">
+            <h3 class="text-[20px] leading-7 font-bold text-green-900">Khởi nghiệp</h3>
+            <p class="mt-1 text-[15px] text-ink/60">Hộ kinh doanh, doanh nghiệp mới thành lập</p>
+            <p class="mt-6"><span class="text-[13px] text-ink/60">từ</span> <span class="tight whitespace-nowrap text-[34px] sm:text-[40px] leading-[48px] font-extrabold text-green-900">1.000.000 đ</span><span class="text-[15px] text-ink/60">/tháng</span></p>
+            <ul class="mt-6 space-y-3 text-[15px] flex-1">
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Kê khai thuế GTGT, TNCN</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Tối đa 30 hóa đơn/tháng</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Báo cáo tài chính năm</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Nhắc hạn qua Zalo</li>
+            </ul>
+            <a href="#lien-he" class="btn btn-outline btn-md mt-8 w-full">Xem chi tiết gói</a>
+          </div>
+
+          <div class="card reveal relative rounded-[20px] bg-green-900 text-white p-8 shadow-3 flex flex-col lg:-my-4" style="transition-delay:.06s">
+            <span class="absolute top-6 right-6 rounded-full bg-gold-500 text-green-900 text-[12px] font-bold px-3 py-1">Phổ biến nhất</span>
+            <h3 class="text-[20px] leading-7 font-bold">Tiêu chuẩn</h3>
+            <p class="mt-1 text-[15px] text-white/65">Doanh nghiệp thương mại, dịch vụ</p>
+            <p class="mt-6"><span class="text-[13px] text-white/60">từ</span> <span class="tight whitespace-nowrap text-[34px] sm:text-[40px] leading-[48px] font-extrabold text-gold-500">2.500.000 đ</span><span class="text-[15px] text-white/60">/tháng</span></p>
+            <ul class="mt-6 space-y-3 text-[15px] flex-1">
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-leaf-400"><use href="#i-check"/></svg>Kế toán trọn gói, sổ sách đầy đủ</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-leaf-400"><use href="#i-check"/></svg>Tối đa 100 hóa đơn/tháng</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-leaf-400"><use href="#i-check"/></svg>Quyết toán thuế TNDN, TNCN</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-leaf-400"><use href="#i-check"/></svg>BHXH cho tối đa 10 nhân sự</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-leaf-400"><use href="#i-check"/></svg>Báo cáo quản trị hằng tháng</li>
+            </ul>
+            <a href="#lien-he" class="btn btn-green btn-md mt-8 w-full">Nhận báo giá chi tiết<svg class="ico !w-[18px] !h-[18px]"><use href="#i-arrow"/></svg></a>
+          </div>
+
+          <div class="card reveal rounded-[20px] bg-white p-8 shadow-1 border border-mint-100 flex flex-col" style="transition-delay:.12s">
+            <h3 class="text-[20px] leading-7 font-bold text-green-900">Doanh nghiệp FDI</h3>
+            <p class="mt-1 text-[15px] text-ink/60">Vốn nước ngoài, sản xuất, xuất nhập khẩu</p>
+            <p class="mt-6"><span class="tight text-[40px] leading-[48px] font-extrabold text-green-900">Theo báo giá</span></p>
+            <ul class="mt-6 space-y-3 text-[15px] flex-1">
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Báo cáo song ngữ Việt – Anh/Trung</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Hoàn thuế GTGT, thủ tục hải quan</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Giấy phép lao động, visa</li>
+              <li class="flex gap-3"><svg class="ico !w-5 !h-5 shrink-0 mt-0.5 text-green-600"><use href="#i-check"/></svg>Hỗ trợ kiểm toán, thanh tra</li>
+            </ul>
+            <a href="#lien-he" class="btn btn-outline btn-md mt-8 w-full">Liên hệ tư vấn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="hoi-dap" class="py-20 lg:py-28 bg-white">
+      <div class="mx-auto max-w-3xl px-5 lg:px-8">
+        <div class="text-center reveal">
+          <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-green-600">Hỏi đáp</p>
+          <h2 class="mt-3 text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] font-extrabold text-green-900">Câu hỏi thường gặp</h2>
+        </div>
+        <div class="mt-12 space-y-3">
+          <details class="reveal group rounded-[16px] border border-mint-100 bg-white px-6 open:bg-mint-50 open:border-transparent">
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none rounded-btn">
+              <span class="text-[17px] font-semibold text-green-900">Doanh nghiệp mới thành lập có cần thuê kế toán ngay không?</span>
+              <svg class="ico chev !w-5 !h-5 shrink-0 text-green-600"><use href="#i-plus"/></svg>
+            </summary>
+            <p class="pb-6 text-[15px] text-ink/75">Có. Ngay sau khi có mã số thuế, doanh nghiệp đã phải kê khai thuế theo kỳ, kể cả khi chưa phát sinh doanh thu. Lotus giúp đăng ký phương pháp tính thuế, phát hành hóa đơn điện tử và nộp tờ khai đầu tiên.</p>
+          </details>
+          <details class="reveal group rounded-[16px] border border-mint-100 bg-white px-6 open:bg-mint-50 open:border-transparent">
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none rounded-btn">
+              <span class="text-[17px] font-semibold text-green-900">Tôi gửi chứng từ cho Lotus bằng cách nào?</span>
+              <svg class="ico chev !w-5 !h-5 shrink-0 text-green-600"><use href="#i-plus"/></svg>
+            </summary>
+            <p class="pb-6 text-[15px] text-ink/75">Bạn có thể chụp gửi qua Zalo, email, hoặc chia sẻ thư mục trực tuyến. Hóa đơn điện tử được Lotus tải trực tiếp từ hệ thống. Với chứng từ giấy, nhân viên Lotus có thể đến nhận tận nơi.</p>
+          </details>
+          <details class="reveal group rounded-[16px] border border-mint-100 bg-white px-6 open:bg-mint-50 open:border-transparent">
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none rounded-btn">
+              <span class="text-[17px] font-semibold text-green-900">Sổ sách cũ đang lộn xộn, Lotus có nhận làm lại không?</span>
+              <svg class="ico chev !w-5 !h-5 shrink-0 text-green-600"><use href="#i-plus"/></svg>
+            </summary>
+            <p class="pb-6 text-[15px] text-ink/75">Có. Lotus rà soát, điều chỉnh và hoàn thiện sổ sách các năm trước, xử lý tờ khai còn thiếu và chuẩn bị giải trình trước khi doanh nghiệp bước vào kỳ quyết toán hoặc thanh tra.</p>
+          </details>
+          <details class="reveal group rounded-[16px] border border-mint-100 bg-white px-6 open:bg-mint-50 open:border-transparent">
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none rounded-btn">
+              <span class="text-[17px] font-semibold text-green-900">Thông tin tài chính của doanh nghiệp có được bảo mật?</span>
+              <svg class="ico chev !w-5 !h-5 shrink-0 text-green-600"><use href="#i-plus"/></svg>
+            </summary>
+            <p class="pb-6 text-[15px] text-ink/75">Mọi hợp đồng đều có điều khoản bảo mật. Dữ liệu được lưu trữ có phân quyền, chỉ nhân sự phụ trách hồ sơ của bạn mới được truy cập.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / CTA ============ -->
+    <section id="lien-he" class="hero-bg grain relative overflow-hidden text-white py-20 lg:py-28">
+      <div class="relative mx-auto max-w-7xl px-5 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 reveal">
+          <h2 class="text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] font-extrabold">Sẵn sàng giao việc kế toán cho Lotus?</h2>
+          <p class="mt-5 text-[17px] text-white/75">Để lại thông tin, chuyên viên Lotus sẽ gọi lại trong giờ làm việc để tư vấn miễn phí và gửi báo giá phù hợp.</p>
+          <ul class="mt-9 space-y-5">
+            <li class="flex items-center gap-4">
+              <span class="grid place-items-center h-12 w-12 rounded-btn bg-white/10"><svg class="ico ico-dark !w-6 !h-6"><use href="#i-phone"/></svg></span>
+              <span><span class="block text-[13px] text-white/60">Hotline</span><a href="tel:0964865812" class="text-[20px] font-bold hover:text-gold-500" style="transition:color .2s">0964 865 812</a></span>
+            </li>
+            <li class="flex items-center gap-4">
+              <span class="grid place-items-center h-12 w-12 rounded-btn bg-white/10"><svg class="ico ico-dark !w-6 !h-6"><use href="#i-mail"/></svg></span>
+              <span><span class="block text-[13px] text-white/60">Email</span><span class="text-[16px] font-semibold">[email liên hệ]</span></span>
+            </li>
+            <li class="flex items-center gap-4">
+              <span class="grid place-items-center h-12 w-12 rounded-btn bg-white/10"><svg class="ico ico-dark !w-6 !h-6"><use href="#i-pin"/></svg></span>
+              <span><span class="block text-[13px] text-white/60">Văn phòng</span><span class="text-[16px] font-semibold">[địa chỉ văn phòng]</span></span>
+            </li>
+          </ul>
+          <a href="https://zalo.me/0964865812" target="_blank" rel="noopener" class="btn btn-zalo btn-md mt-9">
+            <svg class="ico !w-5 !h-5"><use href="#i-message"/></svg>Nhắn Zalo
+          </a>
+        </div>
+
+        <form class="lg:col-span-7 reveal rounded-[20px] bg-white text-ink p-7 sm:p-10 shadow-3" style="transition-delay:.1s" onsubmit="event.preventDefault(); this.querySelector('[data-ok]').hidden=false; this.reset();">
+          <h3 class="text-[24px] leading-8 font-bold text-green-900">Đặt lịch tư vấn miễn phí</h3>
+          <p class="mt-1 text-[15px] text-ink/60">Chỉ mất 1 phút. Lotus không chia sẻ thông tin của bạn.</p>
+          <div class="mt-7 grid sm:grid-cols-2 gap-4">
+            <label class="block"><span class="block text-[14px] font-semibold mb-1.5">Họ và tên *</span><input required class="field" name="name" autocomplete="name" placeholder="Nguyễn Văn A" /></label>
+            <label class="block"><span class="block text-[14px] font-semibold mb-1.5">Số điện thoại *</span><input required class="field" name="phone" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" /></label>
+            <label class="block"><span class="block text-[14px] font-semibold mb-1.5">Tên doanh nghiệp</span><input class="field" name="company" autocomplete="organization" placeholder="Công ty TNHH ..." /></label>
+            <label class="block"><span class="block text-[14px] font-semibold mb-1.5">Dịch vụ quan tâm</span>
+              <select class="field" name="service">
+                <option>Kế toán trọn gói</option><option>Kê khai thuế</option><option>Quyết toán thuế</option><option>Báo cáo tài chính</option>
+                <option>Hoàn thuế GTGT</option><option>Thành lập doanh nghiệp</option><option>Tư vấn FDI</option><option>Bảo hiểm xã hội</option>
+              </select>
+            </label>
+            <label class="block sm:col-span-2"><span class="block text-[14px] font-semibold mb-1.5">Nội dung cần tư vấn</span><textarea class="field" rows="3" name="message" placeholder="Ví dụ: công ty thương mại, khoảng 50 hóa đơn/tháng..."></textarea></label>
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg w-full mt-6">
+            <svg class="ico !w-5 !h-5" style="--ip:transparent"><use href="#i-calendar"/></svg>Đặt lịch tư vấn miễn phí
+          </button>
+          <p data-ok hidden class="mt-4 rounded-btn bg-mint-50 text-green-900 text-[15px] font-medium px-4 py-3">Cảm ơn bạn! Lotus sẽ liên hệ trong thời gian sớm nhất.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-green-900 text-white border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8 py-14 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <a href="#top" class="inline-flex items-center gap-3" aria-label="Lotus Kế Toán Thuế – về đầu trang">
+          <span class="grid place-items-center h-14 w-14 rounded-btn bg-white"><img src="brand_assets/logo.jpg" alt="" class="h-12 w-12 object-contain" /></span>
+          <span class="leading-none">
+            <span class="block text-[22px] font-extrabold tracking-tight">LOTUS</span>
+            <span class="block mt-1 text-[10.5px] font-semibold tracking-[0.28em] text-leaf-400">KẾ TOÁN THUẾ</span>
+          </span>
+        </a>
+        <p class="mt-5 max-w-sm text-[15px] text-white/65">Lotus Accounting Service – dịch vụ kế toán, thuế và thủ tục doanh nghiệp. Đúng luật, đúng hạn.</p>
+      </div>
+      <div class="md:col-span-3">
+        <h4 class="text-[14px] font-semibold uppercase tracking-[0.14em] text-white/50">Dịch vụ</h4>
+        <ul class="mt-4 space-y-2.5 text-[15px] text-white/80">
+          <li><a class="hover:text-gold-500" style="transition:color .2s" href="#dich-vu">Kế toán trọn gói</a></li>
+          <li><a class="hover:text-gold-500" style="transition:color .2s" href="#dich-vu">Kê khai &amp; quyết toán thuế</a></li>
+          <li><a class="hover:text-gold-500" style="transition:color .2s" href="#dich-vu">Thành lập doanh nghiệp</a></li>
+          <li><a class="hover:text-gold-500" style="transition:color .2s" href="#dich-vu">Tư vấn FDI</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4">
+        <h4 class="text-[14px] font-semibold uppercase tracking-[0.14em] text-white/50">Liên hệ</h4>
+        <ul class="mt-4 space-y-3 text-[15px] text-white/80">
+          <li class="flex items-center gap-3"><svg class="ico ico-dark !w-5 !h-5"><use href="#i-phone"/></svg><a class="hover:text-gold-500" style="transition:color .2s" href="tel:0964865812">0964 865 812</a></li>
+          <li class="flex items-center gap-3"><svg class="ico ico-dark !w-5 !h-5"><use href="#i-mail"/></svg>[email liên hệ]</li>
+          <li class="flex items-center gap-3"><svg class="ico ico-dark !w-5 !h-5"><use href="#i-pin"/></svg>[địa chỉ văn phòng]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8 py-6 text-[13px] text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+        <p>© 2026 Lotus Accounting Service. Bảo lưu mọi quyền.</p>
+        <a href="#top" class="hover:text-white" style="transition:color .2s">Về đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      const open = menu.dataset.open !== 'true';
+      menu.dataset.open = open; btn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.dataset.open = 'false'; btn.setAttribute('aria-expanded', 'false'); }));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
